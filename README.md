@@ -31,6 +31,7 @@ Lives at **[https://kluris.ngvoicu.dev/](https://kluris.ngvoicu.dev/)**.
 | `install.sh`, `install.ps1` | The one-line installers the pages show: `curl -fsSL https://kluris.ngvoicu.dev/install.sh \| sh` and `irm https://kluris.ngvoicu.dev/install.ps1 \| iex` |
 | `site.webmanifest` | PWA manifest |
 | `tailwind.css` | The Tailwind CSS every page links, after its own `<style>` block (see [The Tailwind file](#the-tailwind-file)) |
+| `fonts/` | The fonts every page uses, served from the site, with their OFL licences (see [The fonts](#the-fonts)) |
 | `robots.txt` | Search engine directives, with content signals (search, ai-input and ai-train all yes) |
 | `llms.txt` | For AI agents: what Kluris is (the home page's lede), the install commands as the pages give them, the three pages, and the repository's README and releases. Each page's head links it (`rel="describedby"`) |
 | `sitemap.xml` | URL list for crawlers (the three pages, addresses only) |
@@ -169,6 +170,20 @@ module.exports = {
 ```
 
 One theme serves all three pages, so its corner radii hold everywhere: `rounded` is 0.5rem, `rounded-lg` 0.75rem, `rounded-xl` 1rem (Tailwind's defaults are 0.25, 0.5 and 0.75rem; `rounded-[0.25rem]` gives the smallest).
+
+## The fonts
+
+DM Serif Display (regular and italic), Inter (300–700) and JetBrains Mono (400–600), all SIL OFL, are served from `fonts/` as WOFF2, with each licence beside them (`*-OFL.txt`). They are the files Google Fonts serves for the stylesheet the pages used to load, `https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap` (DM Serif Display v17, Inter v20, JetBrains Mono v24): only its `latin` and `latin-ext` files, since the pages show no other script. Inter and JetBrains Mono are variable fonts, one file for every weight. Each page's `<style>` block starts with the same eight `@font-face` rules (Google's `unicode-range` and `font-display: swap`), and its head preloads `fonts/inter-latin.woff2` and `fonts/dm-serif-display-latin.woff2`, the two the first screen needs. No page makes a request to Google.
+
+To refresh them, ask Google for that stylesheet as a current browser does, then download the `latin` and `latin-ext` files it lists over the ones in `fonts/`, under the same names, and copy any changed `unicode-range` into the `@font-face` rules of all three pages:
+
+```bash
+curl -s -A 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+  'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap'
+# each /* latin */ and /* latin-ext */ block names a https://fonts.gstatic.com/…woff2 file: curl -o fonts/<name>.woff2 <url>
+```
+
+The licences come from `github.com/google/fonts` (`ofl/<family>/OFL.txt`). A character outside Latin (Greek, Cyrillic, Vietnamese) would need that subset's file and rule added the same way.
 
 ## License
 
