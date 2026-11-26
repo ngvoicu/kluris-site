@@ -1,0 +1,43 @@
+# Kluris
+
+> Kluris turns your AI agents into a subject matter expert that never sleeps and never quits — built collaboratively with you, one approved entry at a time.
+
+This is Kluris's site, kluris.ngvoicu.dev. No admin rights. Kluris is one binary in `~/.kluris/bin`, and the installer adds that folder to your `PATH`: open a new terminal so it takes effect. macOS (Apple Silicon and Intel), Linux x86_64 and arm64, Windows x86_64 and arm64. `git` is the only other tool it uses.
+
+## Install
+
+macOS · Linux:
+
+```sh
+curl -fsSL https://kluris.ngvoicu.dev/install.sh | sh
+# open a new terminal, then:
+kluris doctor
+```
+
+Windows · PowerShell:
+
+```powershell
+irm https://kluris.ngvoicu.dev/install.ps1 | iex
+# from cmd.exe instead:
+powershell -ExecutionPolicy ByPass -c "irm https://kluris.ngvoicu.dev/install.ps1 | iex"
+# open a new terminal, then:
+kluris doctor
+```
+
+Update · uninstall:
+
+```sh
+kluris self-update          # newest release, then kluris doctor
+kluris self-uninstall       # your brains stay
+```
+
+## Pages
+
+- [Home](https://kluris.ngvoicu.dev/): Kluris turns your AI agents into team SMEs — shared, human-curated, git-backed knowledge brains for Claude Code, Cursor, Codex & Copilot, kept in sync.
+- [The guided tour](https://kluris.ngvoicu.dev/presentation.html): A ten-slide tour of kluris: set up a brain, teach it, see it, get grounded answers, pair it with specmint, grow it, and let the brain review itself.
+- [Walkthrough](https://kluris.ngvoicu.dev/walkthrough.html): A practical walkthrough: create a brain, add the first project with your AI agent, explore it with the MRI visualization, then let the brain review itself.
+
+## Repository
+
+- [README](https://github.com/ngvoicu/kluris#readme): The Kluris repository on GitHub, its README: what Kluris is, install, quick start, the agents it installs into, working with a brain.
+- [Releases](https://github.com/ngvoicu/kluris/releases): The Kluris repository's releases on GitHub: the binaries and installers for each version.

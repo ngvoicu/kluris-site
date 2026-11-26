@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Kluris — Walkthrough · A real brain, end to end</title>
-<meta name="description" content="A practical walkthrough: create a new brain, add the first project to it with your AI agent, explore it with the MRI visualization, then let the brain review itself. Repeat for each project in the same domain to grow the brain.">
+<meta name="description" content="A practical walkthrough: create a brain, add the first project with your AI agent, explore it with the MRI visualization, then let the brain review itself.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://kluris.ngvoicu.dev/walkthrough.html">
+<link rel="describedby" href="/llms.txt">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kluris.ngvoicu.dev/walkthrough.html">
@@ -16,6 +17,12 @@
 <meta property="og:image" content="https://kluris.ngvoicu.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://kluris.ngvoicu.dev/walkthrough.html">
+<meta name="twitter:title" content="Kluris — Walkthrough · A real brain, end to end">
+<meta name="twitter:description" content="See kluris in action: create a brain, teach it your first project, visualize it with the MRI, then let it review itself.">
+<meta name="twitter:image" content="https://kluris.ngvoicu.dev/og-image.png">
 
 <meta name="theme-color" content="#0a0e1a">
 
@@ -26,39 +33,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          bg: '#0a0e1a',
-          surface: '#10141f',
-          'surface-hover': '#141a28',
-          border: 'rgba(255,255,255,0.06)',
-          text: '#e4e7ef',
-          'text-dim': '#8a92a6',
-          'text-muted': '#5b6275',
-          purple: { DEFAULT: '#a78bfa', deep: '#8b5cf6', light: '#c4b5fd' },
-          pink: '#ec4899',
-          mint: { DEFAULT: '#34d399', light: '#6ee7b7' },
-          cyan: '#22d3ee',
-          lobe: {
-            pink: '#ec4899', orange: '#f59e0b', yellow: '#facc15',
-            purple: '#a78bfa', green: '#34d399', magenta: '#f0abfc',
-          },
-        },
-        fontFamily: {
-          serif: ['DM Serif Display', 'Georgia', 'serif'],
-          sans: ['Inter', 'system-ui', 'sans-serif'],
-          mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-        },
-      },
-    },
-  };
-</script>
 
 <style>
   *,*::before,*::after { box-sizing: border-box; }
@@ -292,6 +266,7 @@
     transform: translateY(0);
   }
 </style>
+<link rel="stylesheet" href="tailwind.css">
 </head>
 
 <body class="bg-bg text-text">
@@ -925,7 +900,7 @@
       <div class="grid grid-cols-1 gap-5">
 
         <!-- Claude Code Opus 4.7 — write the spec -->
-        <div class="rounded-xl overflow-hidden" style="border: 1px solid rgba(167,139,250,0.30); background:#10141f;">
+        <div class="rounded-lg overflow-hidden" style="border: 1px solid rgba(167,139,250,0.30); background:#10141f;">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 border-b" style="border-color: rgba(167,139,250,0.20); background: rgba(167,139,250,0.04);">
             <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:#a78bfa;"></span>
             <span class="font-mono text-xs min-w-0 break-words" style="color:#c4b5fd; letter-spacing: 0.06em;">Claude Code · Opus 4.7</span>
@@ -941,7 +916,7 @@
         </div>
 
         <!-- Codex GPT-5.5 — review the spec -->
-        <div class="rounded-xl overflow-hidden" style="border: 1px solid rgba(52,211,153,0.30); background:#10141f;">
+        <div class="rounded-lg overflow-hidden" style="border: 1px solid rgba(52,211,153,0.30); background:#10141f;">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 border-b" style="border-color: rgba(52,211,153,0.20); background: rgba(52,211,153,0.04);">
             <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:#34d399;"></span>
             <span class="font-mono text-xs min-w-0 break-words" style="color:#6ee7b7; letter-spacing: 0.06em;">Codex · GPT-5.5</span>
@@ -954,7 +929,7 @@
         </div>
 
         <!-- OpenCode (GLM / DeepSeek / Kimi) — review the implementation -->
-        <div class="rounded-xl overflow-hidden" style="border: 1px solid rgba(34,211,238,0.30); background:#10141f;">
+        <div class="rounded-lg overflow-hidden" style="border: 1px solid rgba(34,211,238,0.30); background:#10141f;">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 border-b" style="border-color: rgba(34,211,238,0.20); background: rgba(34,211,238,0.04);">
             <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
             <span class="font-mono text-xs min-w-0 break-words" style="color:#67e8f9; letter-spacing: 0.06em;">OpenCode · GLM 5.1 / DeepSeek 4 Pro / Kimi 2.6</span>
